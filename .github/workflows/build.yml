@@ -14,13 +14,15 @@ jobs:
 
       - name: Select Xcode
         run: |
-          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
-          echo "Using: $LATEST_XCODE"
-          sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          # Use Xcode 26.3 — its bundled simulator runtime is pre-installed
+          XCODE=$(ls -d /Applications/Xcode_26.3*.app 2>/dev/null | head -1)
+          if [ -z "$XCODE" ]; then
+            XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          fi
+          echo "Using: $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
           xcodebuild -version
-
-      - name: Install iOS Simulator
-        run: xcodebuild -downloadPlatform iOS
+          xcrun simctl list runtimes
 
       - name: Install Grantiva CLI
         run: |
