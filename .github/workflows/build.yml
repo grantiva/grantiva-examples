@@ -44,12 +44,6 @@ jobs:
           key: xcode-deriveddata-${{ env.XCODE_BUILD }}-${{ hashFiles('**/*.swift', '**/*.xcodeproj/project.pbxproj') }}
           restore-keys: xcode-deriveddata-${{ env.XCODE_BUILD }}-
 
-      - name: Restore WDA cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.grantiva/runner/cache
-          key: wda-${{ env.XCODE_BUILD }}-${{ env.GRANTIVA_VERSION }}
-
       - name: Run Grantiva VRT
         env:
           GRANTIVA_API_KEY: ${{ secrets.GRANTIVA_API_KEY }}
