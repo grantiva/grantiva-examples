@@ -21,8 +21,9 @@ jobs:
 
       - name: Install Grantiva CLI
         run: |
-          gh release download --repo grantiva/cli --pattern 'grantiva-*-macos.tar.gz' --dir /tmp/grantiva
-          tar -xzf /tmp/grantiva/grantiva-*-macos.tar.gz -C /usr/local/bin
+          VERSION=$(gh release view --repo grantiva/cli --json tagName -q .tagName)
+          gh release download "$VERSION" --repo grantiva/cli --pattern "grantiva-${VERSION}-macos.tar.gz" --dir /tmp/grantiva
+          tar -xzf "/tmp/grantiva/grantiva-${VERSION}-macos.tar.gz" -C /usr/local/bin
           grantiva --version
         env:
           GH_TOKEN: ${{ github.token }}
