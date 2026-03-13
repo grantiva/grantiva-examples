@@ -19,6 +19,9 @@ jobs:
           sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           xcodebuild -version
 
+      - name: Install iOS Simulator
+        run: xcodebuild -downloadPlatform iOS
+
       - name: Install Grantiva CLI
         run: |
           VERSION=$(gh release view --repo grantiva/cli --json tagName -q .tagName)
