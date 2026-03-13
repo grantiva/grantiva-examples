@@ -1,5 +1,5 @@
 scheme: Landmarks
-simulator: iPhone 16
+simulator: iPhone 17 Pro
 bundle_id: com.kylebrowning.Landmarks
 
 screens:
