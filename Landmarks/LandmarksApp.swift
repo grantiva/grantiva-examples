@@ -4,10 +4,12 @@
 //
 
 import SwiftUI
+import Grantiva
 
 @main
 struct LandmarksApp: App {
     let services: Services
+    let grantiva: Grantiva
 
     init() {
         #if DEBUG
@@ -17,11 +19,12 @@ struct LandmarksApp: App {
         #endif
 
         services = .live(baseURL: baseURL)
+        grantiva = Grantiva(teamId: "ABBM6U9RM5", apiKey: "grantiva_prod_sk_QWmRTPqA5go-S3LGYdhmXAWA3omO_YHpop1mvaYg574")
     }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(grantiva: grantiva)
                 .services(services)
         }
     }

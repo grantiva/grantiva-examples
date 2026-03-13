@@ -1,0 +1,27 @@
+scheme: Landmarks
+simulator: iPhone 16
+bundle_id: com.kylebrowning.Landmarks
+
+screens:
+  - name: Landmarks
+    path: launch
+
+  - name: Favorites
+    path:
+      - tap: "Favorites"
+
+  - name: Grantiva
+    path:
+      - tap: "Grantiva"
+
+  - name: Feedback
+    path:
+      - tap: "Feedback"
+
+  - name: DeepLinks
+    path:
+      - tap: "Deep Links"
+
+diff:
+  threshold: 0.02
+  perceptual_threshold: 5.0

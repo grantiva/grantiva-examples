@@ -16,6 +16,8 @@ final class Navigator {
     enum Tab: String, Hashable, Codable {
         case landmarks
         case favorites
+        case grantiva
+        case feedback
         case deepLinks
     }
 
@@ -58,6 +60,8 @@ final class Navigator {
             favoritesPath.append(screen)
         case .deepLinks:
             deepLinksPath.append(screen)
+        case .grantiva, .feedback:
+            break // Self-contained navigation
         }
     }
 
@@ -70,6 +74,8 @@ final class Navigator {
             if !favoritesPath.isEmpty { favoritesPath.removeLast() }
         case .deepLinks:
             if !deepLinksPath.isEmpty { deepLinksPath.removeLast() }
+        case .grantiva, .feedback:
+            break
         }
     }
 
@@ -82,6 +88,8 @@ final class Navigator {
             favoritesPath = []
         case .deepLinks:
             deepLinksPath = []
+        case .grantiva, .feedback:
+            break
         }
     }
 
@@ -95,6 +103,8 @@ final class Navigator {
             favoritesPath = screens
         case .deepLinks:
             deepLinksPath = screens
+        case .grantiva, .feedback:
+            break
         }
     }
 

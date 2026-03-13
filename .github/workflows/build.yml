@@ -1,4 +1,4 @@
-name: Build
+name: Visual Regression Testing
 
 on:
   push:
@@ -7,36 +7,28 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  vrt:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
       - name: Select Xcode
         run: |
-          # Use the latest available Xcode on the runner
           LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
           echo "Using: $LATEST_XCODE"
           sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           xcodebuild -version
 
-      - name: Resolve packages
-        run: xcodebuild -resolvePackageDependencies -project Landmarks.xcodeproj -scheme Landmarks
-
-      - name: Build for macOS
+      - name: Install Grantiva CLI
         run: |
-          xcodebuild build \
-            -project Landmarks.xcodeproj \
-            -scheme Landmarks \
-            -destination 'platform=macOS' \
-            -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO
+          gh release download --repo grantiva/cli --pattern 'grantiva-*-macos.tar.gz' --dir /tmp/grantiva
+          tar -xzf /tmp/grantiva/grantiva-*-macos.tar.gz -C /usr/local/bin
+          grantiva --version
+        env:
+          GH_TOKEN: ${{ github.token }}
 
-      - name: Run Tests
+      - name: Run Grantiva VRT
+        env:
+          GRANTIVA_API_KEY: ${{ secrets.GRANTIVA_API_KEY }}
         run: |
-          xcodebuild test \
-            -project Landmarks.xcodeproj \
-            -scheme Landmarks \
-            -destination 'platform=macOS' \
-            -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO
+          grantiva ci run

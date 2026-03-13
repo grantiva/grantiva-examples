@@ -4,10 +4,15 @@
 //
 
 import SwiftUI
+import Grantiva
+import GrantivaUI
 
 struct ContentView: View {
+    let grantiva: Grantiva
+
     @Environment(\.landmarkService) private var landmarkService
     @State private var navigator = Navigator()
+    @State private var feedbackStore = FeedbackStore()
 
     var body: some View {
         @Bindable var navigator = navigator
@@ -27,6 +32,17 @@ struct ContentView: View {
             .tabItem { Label("Favorites", systemImage: "heart") }
             .tag(Navigator.Tab.favorites)
 
+            NavigationStack {
+                GrantivaView(grantiva: grantiva)
+            }
+            .tabItem { Label("Grantiva", systemImage: "shield.checkered") }
+            .tag(Navigator.Tab.grantiva)
+
+            FeedbackContainerView(store: feedbackStore)
+                .feedbackService(.live(grantiva.feedback, store: feedbackStore))
+                .tabItem { Label("Feedback", systemImage: "bubble.left.and.text.bubble.right") }
+                .tag(Navigator.Tab.feedback)
+
             NavigationStack(path: $navigator.deepLinksPath) {
                 DeepLinksView()
                     .screenDestination(path: $navigator.deepLinksPath)
@@ -41,13 +57,15 @@ struct ContentView: View {
         .onAppear {
             navigator.loadState()
         }
+        #if canImport(UIKit)
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
             navigator.saveState()
         }
+        #endif
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(grantiva: Grantiva(teamId: "ABBM6U9RM5"))
         .services(.preview)
 }
