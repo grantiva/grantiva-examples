@@ -25,14 +25,24 @@ jobs:
           xcodebuild -version
           xcrun simctl list runtimes
 
+          # Export Xcode build version for cache key
+          echo "XCODE_BUILD=$(xcodebuild -version | tail -1 | awk '{print $3}')" >> "$GITHUB_ENV"
+
       - name: Install Grantiva CLI
         run: |
           VERSION=$(gh release view --repo grantiva/cli --json tagName -q .tagName)
+          echo "GRANTIVA_VERSION=$VERSION" >> "$GITHUB_ENV"
           gh release download "$VERSION" --repo grantiva/cli --pattern "grantiva-${VERSION}-macos.tar.gz" --dir /tmp/grantiva
           tar -xzf "/tmp/grantiva/grantiva-${VERSION}-macos.tar.gz" -C /usr/local/bin
           grantiva --version
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Restore WDA cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.grantiva/runner/cache
+          key: wda-${{ env.XCODE_BUILD }}-${{ env.GRANTIVA_VERSION }}
 
       - name: Run Grantiva VRT
         env:
