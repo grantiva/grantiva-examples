@@ -38,6 +38,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+      - name: Restore Xcode DerivedData cache
+        uses: irgaly/xcode-cache@v1
+        with:
+          key: xcode-deriveddata-${{ env.XCODE_BUILD }}-${{ hashFiles('**/*.swift', '**/*.xcodeproj/project.pbxproj') }}
+          restore-keys: xcode-deriveddata-${{ env.XCODE_BUILD }}-
+
       - name: Restore WDA cache
         uses: actions/cache@v4
         with:
