@@ -31,5 +31,6 @@ jobs:
       - name: Run Grantiva VRT
         env:
           GRANTIVA_API_KEY: ${{ secrets.GRANTIVA_API_KEY }}
+          GRANTIVA_API_URL: https://api.grantiva.io
         run: |
           grantiva ci run
