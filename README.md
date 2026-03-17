@@ -1,22 +1,30 @@
-# Testing the Landmarks App
+# Grantiva SDK Example — Landmarks
 
-Testing the iOS app with closure-based dependency injection, stateful mocks, and no server required.
+This example app demonstrates how to integrate the [Grantiva SDK](https://github.com/grantiva/GrantivaSDK) into an iOS app using Apple's sample Landmarks project as a base.
 
-This is the companion project for the blog post: [Testing the Landmarks App with Dependency Injection](https://kylebrowning.com/posts/testing-landmarks-app)
+## What this shows
 
-## Overview
+- Initializing `Grantiva(teamId:)` with your Apple Developer Team ID
+- Calling `grantiva.attest()` to verify the device and receive a signed JWT
+- Displaying device intelligence data (risk score, attestation count, environment)
+- Handling attestation errors gracefully with user-facing messages
+- Using `grantiva.refreshToken()` to keep tokens fresh
 
-This project demonstrates:
+## Setup
 
-- Reservation feature built with the same closure-based DI pattern
-- `ReservationStore` with observable state and computed filtered views
-- `MockReservationStore` for stateful mocking across operations
-- `ReservationService` with live, mock, preview, and unimplemented variants
-- API model to domain model mapping with validation
-- Unit tests for stores, services, and mapping layers
-- Integration tests with custom service closures and call logging
-- `.unimplemented` pattern to catch unexpected service calls
+1. Clone this repo
+2. Open `Landmarks.xcodeproj` in Xcode
+3. Replace `YOUR_TEAM_ID` in `GrantivaApp.swift` with your Apple Developer Team ID
+4. Build and run on a **physical device** (App Attest is not available in the simulator)
 
-## License
+For simulator testing, set up the API key fallback as described in the [simulator setup guide](https://docs.grantiva.io/simulator-setup).
 
-MIT
+## VRT configuration
+
+The `grantiva.yml` file configures Visual Regression Testing screens for this app. Run `grantiva ci run` after installing the [Grantiva CLI](https://docs.grantiva.io/quickstart-vrt) to capture and compare screenshots.
+
+## Learn more
+
+- [Grantiva SDK documentation](https://docs.grantiva.io/sdk/installation)
+- [Attestation quickstart](https://docs.grantiva.io/quickstart)
+- [Error handling](https://docs.grantiva.io/sdk/error-handling)
