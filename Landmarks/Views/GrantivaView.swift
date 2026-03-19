@@ -102,7 +102,7 @@ struct GrantivaView: View {
         if let intel = attestationResult?.deviceIntelligence {
             Section("Device Intelligence") {
                 LabeledContent("Risk Score") {
-                    Text("\(intel.riskScore)")
+                    Text(intel.riskScore.map { "\($0)" } ?? "N/A")
                         .foregroundStyle(riskColor(intel.riskScore))
                         .fontWeight(.semibold)
                 }
@@ -260,21 +260,23 @@ struct GrantivaView: View {
 
     // MARK: - Helpers
 
-    private func riskColor(_ score: Int) -> Color {
+    private func riskColor(_ score: Int?) -> Color {
+        guard let score else { return .gray }
         switch score {
-        case 0...20: .green
-        case 21...50: .yellow
-        case 51...75: .orange
-        default: .red
+        case 0...20: return .green
+        case 21...50: return .yellow
+        case 51...75: return .orange
+        default: return .red
         }
     }
 
-    private func riskLevel(_ score: Int) -> String {
+    private func riskLevel(_ score: Int?) -> String {
+        guard let score else { return "N/A (Pro+)" }
         switch score {
-        case 0...20: "Low (Trusted)"
-        case 21...50: "Medium"
-        case 51...75: "High"
-        default: "Critical"
+        case 0...20: return "Low (Trusted)"
+        case 21...50: return "Medium"
+        case 51...75: return "High"
+        default: return "Critical"
         }
     }
 }
