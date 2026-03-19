@@ -19,7 +19,7 @@ struct LandmarksApp: App {
         #endif
 
         services = .live(baseURL: baseURL)
-        grantiva = Grantiva(teamId: "ABBM6U9RM5", apiKey: "grantiva_prod_sk_QWmRTPqA5go-S3LGYdhmXAWA3omO_YHpop1mvaYg574")
+        grantiva = Grantiva(teamId: "YOUR_TEAM_ID", apiKey: "grantiva_dev_sk_YOUR_DEV_KEY_HERE")
     }
 
     var body: some Scene {
