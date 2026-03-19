@@ -7,7 +7,7 @@ This example app demonstrates how to integrate the [Grantiva SDK](https://github
 ## What this shows
 
 - Initializing `Grantiva(teamId:)` with your Apple Developer Team ID
-- Calling `grantiva.attest()` to verify the device and receive a signed JWT
+- Calling `grantiva.validateAttestation()` to verify the device and receive a signed JWT
 - Displaying device intelligence data (risk score, attestation count, environment)
 - Handling attestation errors gracefully with user-facing messages
 - Using `grantiva.refreshToken()` to keep tokens fresh
