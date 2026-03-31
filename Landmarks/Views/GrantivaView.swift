@@ -77,12 +77,14 @@ struct GrantivaView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(isAttesting)
+                .accessibilityIdentifier("grantiva-button-validate")
 
                 Button("Refresh") {
                     Task { await refreshToken() }
                 }
                 .buttonStyle(.bordered)
                 .disabled(isAttesting)
+                .accessibilityIdentifier("grantiva-button-refresh")
 
                 Button("Clear", role: .destructive) {
                     grantiva.clearStoredData()
@@ -90,6 +92,7 @@ struct GrantivaView: View {
                     error = nil
                 }
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("grantiva-button-clear")
             }
             .padding(.top, 4)
         }
@@ -148,11 +151,13 @@ struct GrantivaView: View {
                 Button("Clear Identity") {
                     Task { await grantiva.clearIdentity() }
                 }
+                .accessibilityIdentifier("grantiva-button-clear-identity")
             } else {
                 HStack {
                     TextField("User ID", text: $identityInput)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .accessibilityIdentifier("grantiva-textfield-user-id")
 
                     Button("Identify") {
                         guard !identityInput.isEmpty else { return }
@@ -162,6 +167,7 @@ struct GrantivaView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(identityInput.isEmpty)
+                    .accessibilityIdentifier("grantiva-button-identify")
                 }
             }
         } header: {
@@ -200,6 +206,7 @@ struct GrantivaView: View {
             }
             .buttonStyle(.bordered)
             .disabled(isFetchingFlags)
+            .accessibilityIdentifier("grantiva-button-fetch-flags")
             .padding(.top, 4)
         }
     }

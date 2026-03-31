@@ -12,14 +12,20 @@ struct LandmarksApp: App {
     let grantiva: Grantiva
 
     init() {
-        #if DEBUG
-        let baseURL = URL(string: "http://localhost:8080")!
+        #if UI_TESTING
+        services = .mock
         #else
-        let baseURL = URL(string: "https://api.yourapp.com")!
+        #if DEBUG
+        let baseURL = URL(string: "https://dev-api.grantiva.io")!
+        #else
+        let baseURL = URL(string: "https://api.grantiva.io")!
+        #endif
+        services = .live(baseURL: baseURL)
         #endif
 
-        services = .live(baseURL: baseURL)
-        grantiva = Grantiva(teamId: "YOUR_TEAM_ID", apiKey: "grantiva_dev_sk_YOUR_DEV_KEY_HERE")
+        // Test account: test+automation@dev.grantiva.io
+        // Team ID placeholder - API key auth used in simulator
+        grantiva = Grantiva(teamId: "TESTTEAMID", apiKey: "gpat_6B4LCex26VyoFP9MQkejCazSlr8YkgXTIHYKS_X243Q")
     }
 
     var body: some Scene {

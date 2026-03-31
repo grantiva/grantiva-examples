@@ -49,6 +49,7 @@ struct ServicesDemoView: View {
                     Text("Network Else Cache").tag(CachePolicy.networkElseCache)
                 }
                 .pickerStyle(.menu)
+                .accessibilityIdentifier("services-demo-picker-cache-policy")
 
                 Button {
                     Task {
@@ -57,6 +58,7 @@ struct ServicesDemoView: View {
                 } label: {
                     Label("Fetch with Policy", systemImage: "arrow.clockwise")
                 }
+                .accessibilityIdentifier("services-demo-button-fetch-policy")
                 .disabled(store.loadingState.isLoading)
             } header: {
                 Text("Test Cache Policies")
@@ -73,6 +75,7 @@ struct ServicesDemoView: View {
                 } label: {
                     Label("Clear Cache", systemImage: "trash")
                 }
+                .accessibilityIdentifier("services-demo-button-clear-cache")
             }
 
             // Explanation

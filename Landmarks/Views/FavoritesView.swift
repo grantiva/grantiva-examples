@@ -32,6 +32,7 @@ struct FavoritesView: View {
                         } label: {
                             Label("Remove", systemImage: "heart.slash")
                         }
+                        .accessibilityIdentifier("favorites-button-remove")
                     }
                 }
             }

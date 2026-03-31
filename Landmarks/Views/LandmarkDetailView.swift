@@ -66,6 +66,7 @@ struct LandmarkDetailView: View {
                             .foregroundStyle(.primary)
                             .clipShape(Capsule())
                     }
+                    .accessibilityIdentifier("landmark-detail-link-category")
 
                     // Description
                     Text("About")
@@ -86,6 +87,7 @@ struct LandmarkDetailView: View {
                             .foregroundStyle(.white)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
+                    .accessibilityIdentifier("landmark-detail-link-plan-visit")
                     .padding(.top, 8)
                 }
                 .padding(.horizontal)
@@ -105,6 +107,7 @@ struct LandmarkDetailView: View {
                 } label: {
                     Image(systemName: landmark.isFeatured ? "heart.fill" : "heart")
                 }
+                .accessibilityIdentifier("landmark-detail-button-favorite")
             }
         }
     }

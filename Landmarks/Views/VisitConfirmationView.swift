@@ -45,6 +45,7 @@ struct VisitConfirmationView: View {
                     .foregroundStyle(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
+            .accessibilityIdentifier("visit-confirmation-button-done")
             .padding(.horizontal)
             .padding(.bottom, 32)
         }

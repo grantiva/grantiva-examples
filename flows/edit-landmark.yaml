@@ -1,0 +1,13 @@
+appId: com.grantiva.examples.landmarks
+---
+# Flow: Navigate to edit landmark and test the form
+- launchApp
+- tapOn: "content-tab-deeplinks"
+- assertVisible: "Deep Links"
+- tapOn: "deeplinks-button-edit-landmark"
+- assertVisible: "Edit Landmark"
+- assertVisible: "edit-landmark-textfield-name"
+- assertVisible: "edit-landmark-button-cancel"
+- takeScreenshot: "Edit Landmark Form"
+- tapOn: "edit-landmark-button-cancel"
+- assertVisible: "Landmarks"

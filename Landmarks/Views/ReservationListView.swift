@@ -30,6 +30,7 @@ struct ReservationListView: View {
                                         try? await reservationService.cancelReservation(reservation.id)
                                     }
                                 }
+                                .accessibilityIdentifier("reservation-list-button-cancel")
                             }
                     }
                 }

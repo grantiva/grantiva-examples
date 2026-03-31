@@ -22,6 +22,27 @@ screens:
     path:
       - tap: "Deep Links"
 
+  - name: CachingDemo
+    path:
+      - tap: "deeplinks-link-caching-demo"
+      - wait: 1
+
+  - name: LandmarkDetail
+    path:
+      - tap: "Landmarks"
+      - wait: 5
+      - tap: "Golden Gate Bridge"
+      - wait: 1
+
+  - name: VisitConfirmation
+    path:
+      - tap: "Landmarks"
+      - wait: 5
+      - tap: "Golden Gate Bridge"
+      - wait: 1
+      - tap: "Plan Visit"
+      - wait: 1
+
 diff:
   threshold: 0.02
   perceptual_threshold: 5.0

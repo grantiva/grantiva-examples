@@ -1,0 +1,9 @@
+appId: com.grantiva.examples.landmarks
+---
+# Flow: Navigate to Grantiva SDK tab and verify controls
+- launchApp
+- tapOn: "content-tab-grantiva"
+- assertVisible: "Grantiva SDK"
+- assertVisible: "grantiva-button-validate"
+- assertVisible: "grantiva-textfield-user-id"
+- takeScreenshot: "Grantiva SDK Tab"

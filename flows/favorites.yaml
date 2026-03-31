@@ -1,0 +1,7 @@
+appId: com.grantiva.examples.landmarks
+---
+# Flow: Navigate to favorites tab and verify empty state
+- launchApp
+- tapOn: "content-tab-favorites"
+- assertVisible: "Favorites"
+- takeScreenshot: "Favorites Tab"

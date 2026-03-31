@@ -24,7 +24,9 @@ struct EditLandmarkView: View {
         Form {
             Section("Details") {
                 TextField("Name", text: $name)
+                    .accessibilityIdentifier("edit-landmark-textfield-name")
                 TextField("Location", text: $location)
+                    .accessibilityIdentifier("edit-landmark-textfield-location")
             }
 
             Section {
@@ -40,12 +42,14 @@ struct EditLandmarkView: View {
                 Button("Cancel") {
                     handleDismiss()
                 }
+                .accessibilityIdentifier("edit-landmark-button-cancel")
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done") {
                     // In a real app, save changes here
                     path = []
                 }
+                .accessibilityIdentifier("edit-landmark-button-done")
                 .disabled(!hasChanges)
             }
         }

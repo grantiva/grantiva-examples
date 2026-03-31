@@ -1,0 +1,11 @@
+appId: com.grantiva.examples.landmarks
+---
+# Flow: Test deep link navigation from the Deep Links tab
+- launchApp
+- tapOn: "content-tab-deeplinks"
+- assertVisible: "Deep Links"
+- takeScreenshot: "Deep Links Tab"
+- tapOn: "deeplinks-link-caching-demo"
+- assertVisible: "Caching Demo"
+- assertVisible: "services-demo-picker-cache-policy"
+- takeScreenshot: "Caching Demo Screen"

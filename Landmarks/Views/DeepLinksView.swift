@@ -30,6 +30,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-link-caching-demo")
             }
 
             Section("Navigate to Landmarks") {
@@ -68,6 +69,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-multi-mountains")
             }
 
             Section("Simulated URL Deep Links") {
@@ -83,6 +85,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-deeplink-golden-gate")
 
                 Button {
                     let url = URL(string: "landmarks://category/lakes")!
@@ -96,6 +99,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-deeplink-lakes")
             }
 
             Section("Present in Place") {
@@ -109,6 +113,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-show-sheet")
 
                 Button {
                     fullScreenLandmark = Landmark.sampleData[1]
@@ -120,6 +125,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-show-fullscreen")
             }
 
             Section("Alert Before Navigation") {
@@ -133,6 +139,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-edit-landmark")
             }
 
             Section("State Restoration") {
@@ -146,6 +153,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-save-state")
 
                 Button {
                     navigator.loadState()
@@ -157,6 +165,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-restore-state")
 
                 Button(role: .destructive) {
                     navigator.clearSavedState()
@@ -168,6 +177,7 @@ struct DeepLinksView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("deeplinks-button-clear-state")
             }
         }
         .navigationTitle("Deep Links")
@@ -179,6 +189,7 @@ struct DeepLinksView: View {
                             Button("Done") {
                                 sheetLandmark = nil
                             }
+                            .accessibilityIdentifier("deeplinks-button-done-sheet")
                         }
                     }
             }
@@ -191,6 +202,7 @@ struct DeepLinksView: View {
                             Button("Done") {
                                 fullScreenLandmark = nil
                             }
+                            .accessibilityIdentifier("deeplinks-button-done-fullscreen")
                         }
                     }
             }

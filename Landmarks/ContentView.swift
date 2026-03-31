@@ -24,6 +24,7 @@ struct ContentView: View {
             }
             .tabItem { Label("Landmarks", systemImage: "map") }
             .tag(Navigator.Tab.landmarks)
+            .accessibilityIdentifier("content-tab-landmarks")
 
             NavigationStack(path: $navigator.favoritesPath) {
                 FavoritesView()
@@ -31,17 +32,20 @@ struct ContentView: View {
             }
             .tabItem { Label("Favorites", systemImage: "heart") }
             .tag(Navigator.Tab.favorites)
+            .accessibilityIdentifier("content-tab-favorites")
 
             NavigationStack {
                 GrantivaView(grantiva: grantiva)
             }
             .tabItem { Label("Grantiva", systemImage: "shield.checkered") }
             .tag(Navigator.Tab.grantiva)
+            .accessibilityIdentifier("content-tab-grantiva")
 
             FeedbackContainerView(store: feedbackStore)
                 .feedbackService(.live(grantiva.feedback, store: feedbackStore))
                 .tabItem { Label("Feedback", systemImage: "bubble.left.and.text.bubble.right") }
                 .tag(Navigator.Tab.feedback)
+                .accessibilityIdentifier("content-tab-feedback")
 
             NavigationStack(path: $navigator.deepLinksPath) {
                 DeepLinksView()
@@ -49,6 +53,7 @@ struct ContentView: View {
             }
             .tabItem { Label("Deep Links", systemImage: "link") }
             .tag(Navigator.Tab.deepLinks)
+            .accessibilityIdentifier("content-tab-deeplinks")
         }
         .environment(navigator)
         .onOpenURL { url in
