@@ -1,7 +1,5 @@
 # Grantiva SDK Example — Landmarks
 
-> **Internal development example.** This repo is not intended for public distribution. Credentials and Team IDs in the source code are placeholder values — do not use them in production.
-
 This example app demonstrates how to integrate the [Grantiva SDK](https://github.com/grantiva/GrantivaSDK) into an iOS app using Apple's sample Landmarks project as a base.
 
 ## What this shows
@@ -22,7 +20,7 @@ This example app demonstrates how to integrate the [Grantiva SDK](https://github
 
 For simulator testing, set up the API key fallback as described in the [simulator setup guide](https://docs.grantiva.io/simulator-setup).
 
-> **Note on placeholder values:** `LandmarksApp.swift` contains example values for `teamId` and `apiKey`. These are not real credentials — they are internal placeholders used for development and testing of this example. Replace them with your own values before running.
+> **Note on placeholder values:** `LandmarksApp.swift` contains example values for `teamId` and `apiKey`. These are not real credentials. Replace them with your own values before running.
 
 ## VRT configuration
 
