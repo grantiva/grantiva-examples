@@ -131,7 +131,7 @@ final class ReservationServiceTests: XCTestCase {
 
         let service = ReservationService(
             store: store,
-            createReservation: { landmark, date, partySize in
+            createReservation: { @MainActor landmark, date, partySize in
                 callLog.append("create:\(landmark.name)")
                 let reservation = Reservation(
                     id: UUID(),
@@ -143,11 +143,11 @@ final class ReservationServiceTests: XCTestCase {
                 store.addReservation(reservation)
                 return reservation
             },
-            fetchReservations: {
+            fetchReservations: { @MainActor in
                 callLog.append("fetch")
                 store.setReservations(store.reservations)
             },
-            cancelReservation: { id in
+            cancelReservation: { @MainActor id in
                 callLog.append("cancel:\(id)")
                 store.removeReservation(id: id)
             }
@@ -174,7 +174,7 @@ final class ReservationServiceTests: XCTestCase {
             createReservation: { _, _, _ in
                 throw ReservationError.invalidResponse
             },
-            fetchReservations: {
+            fetchReservations: { @MainActor in
                 store.setError(ReservationError.notFound)
             },
             cancelReservation: { _ in

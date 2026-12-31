@@ -101,15 +101,18 @@ struct GrantivaView: View {
     private var deviceIntelligenceSection: some View {
         if let intel = attestationResult?.deviceIntelligence {
             Section("Device Intelligence") {
-                LabeledContent("Risk Score") {
-                    Text("\(intel.riskScore)")
-                        .foregroundStyle(riskColor(intel.riskScore))
-                        .fontWeight(.semibold)
-                }
+                // The risk score is nil on the Free plan and in API key mode.
+                if let riskScore = intel.riskScore {
+                    LabeledContent("Risk Score") {
+                        Text("\(riskScore)")
+                            .foregroundStyle(riskColor(riskScore))
+                            .fontWeight(.semibold)
+                    }
 
-                LabeledContent("Risk Level") {
-                    Text(riskLevel(intel.riskScore))
-                        .foregroundStyle(riskColor(intel.riskScore))
+                    LabeledContent("Risk Level") {
+                        Text(riskLevel(riskScore))
+                            .foregroundStyle(riskColor(riskScore))
+                    }
                 }
 
                 LabeledContent("Integrity") {
